@@ -167,9 +167,9 @@ plot_disp_int_cat_num <- function(mod, .data, data_nm,
     cowplot::background_grid(major = "xy", minor = "y") +
     # scale_x_reverse() +
     geom_ribbon(aes(ymin = lower, ymax = upper),
-      alpha = 0.5, line_width = line_width
+      alpha = 0.5, linewidth = line_width
     ) +
-    geom_line(aes(y = fit), line_width = line_width)
+    geom_line(aes(y = fit), linewidth = line_width)
 
   cat_to_col <- switch(as.character(is.null(cat_to_col)),
     "TRUE" = suppressWarnings(
