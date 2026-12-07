@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+title: "PipelineAnalysisACS: Provide analysis pipeline functions for ACS analyses"
+version: 0.2.2
+license: MIT
+repository-code: https://github.com/SATVILab/PipelineAnalysisACS
+url: https://github.com/SATVILab/PipelineAnalysisACS/#readme
+authors:
+  - family-names: Rodo
+    given-names: Miguel J.
+    email: miguel.rodo@uct.ac.za
+    orcid: https://orcid.org/0000-0002-2036-4878
+  - family-names: Rozot
+    given-names: Virginie
+  - family-names: Schreuder
+    given-names: Constance
+  - family-names: Kimbung
+    given-names: Stanley
+  - family-names: Bilek
+    given-names: Nicole
+  - family-names: Fisher
+    given-names: Michelle
+  - family-names: Little
+    given-names: Francesca
+  - family-names: Hatherill
+    given-names: Mark
+  - family-names: Scriba
+    given-names: Thomas J.
+    email: thomas.scriba@uct.ac.za

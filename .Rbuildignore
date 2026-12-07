@@ -5,3 +5,7 @@
 ^p\.png$
 ^p_wins\.png$
 ^Rplots\.pdf$
+
+^\.devcontainer$
+
+^CITATION\.cff$

@@ -1,0 +1,16 @@
+{
+  "image": "ghcr.io/satvilab/compacscytoftcells:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r",
+        "quarto.quarto",
+        "redhat.vscode-yaml",
+        "Posit.air-vscode",
+        "GitHub.vscode-github-actions",
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  }
+}
