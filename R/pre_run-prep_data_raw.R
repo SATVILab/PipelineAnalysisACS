@@ -1457,6 +1457,10 @@ prep_data_raw <- function(rmd, iter, p_dots, ...) {
 
   f_l <- iter$filter_approach[[1]]
 
+  if (!is.null(f_l$min_complete_pairs)) {
+    data_raw <- .faust_cyt_complete_pairs(data_raw, f_l$min_complete_pairs)
+  }
+
   if ("fdr" %in% names(f_l)) {
     filter_tbl_fdr <- data_raw |>
       dplyr::group_by(pop, pheno, stim, combn) |>
@@ -1573,6 +1577,19 @@ prep_data_raw <- function(rmd, iter, p_dots, ...) {
   data_raw[, "resp"] <- pmax(0, data_raw$freq_bs * data_raw$n_cell / 1e2)
 
   data_raw
+}
+
+.faust_cyt_complete_pairs <- function(data_raw, min_pairs) {
+  if (!is.numeric(min_pairs) || length(min_pairs) != 1L ||
+    !is.finite(min_pairs) || min_pairs < 1 || min_pairs != floor(min_pairs)) {
+    stop("min_complete_pairs must be a positive whole number", call. = FALSE)
+  }
+
+  data_raw |>
+    dplyr::filter(is.finite(freq_stim), is.finite(freq_uns)) |>
+    dplyr::group_by(pop, pheno, stim, combn) |>
+    dplyr::filter(dplyr::n_distinct(SubjectID, VisitType) >= min_pairs) |>
+    dplyr::ungroup()
 }
 
 .prep_dr_faust_cyt_select <- function(iter, data_raw, ...) {
