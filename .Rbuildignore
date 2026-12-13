@@ -12,3 +12,5 @@
 
 ^CITATION\.cff$
 ^\.comp/(agent|notes|artefacts)($|/)
+^AGENTS\.md$
+^\.agents$

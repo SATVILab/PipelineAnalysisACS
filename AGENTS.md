@@ -32,3 +32,7 @@ project's container and client when needed. Upload only as `MiguelRodo` with
 write access to the intended bucket and prefix. If upload is needed and the
 account, access, or destination is unclear, ask whether and where to upload.
 Record uploaded file paths in the task note.
+
+## Coding and review
+
+For coding and code review, read `.agents/skills/ponytail/SKILL.md` and use full mode by default. Use ultra only when explicitly requested. Repository-specific requirements for correctness, reproducibility, security and validation take precedence.
