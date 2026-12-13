@@ -236,11 +236,12 @@ prep_data_raw <- function(rmd, iter, p_dots, ...) {
           by = c("SubjectID", "VisitType", "stim")
         )
 
-      # replace count_uns & count_stim with zero
+      # Observed cluster zeros are already explicit. Missing tubes cannot
+      # supply a background or a response probability.
       data_raw <- data_raw |>
-        dplyr::mutate(
-          count_stim = ifelse(is.na(count_stim), 0, count_stim),
-          count_unst = ifelse(is.na(count_uns), 0, count_uns),
+        dplyr::filter(
+          !is.na(count_stim), !is.na(count_uns),
+          n_cell_tot_stim > 0, n_cell_tot_uns > 0, !is.na(prob)
         )
 
       # calculating freq_stim and freq_uns,
